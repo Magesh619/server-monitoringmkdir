@@ -1,0 +1,51 @@
+
+pipeline {
+    agent any
+
+    options {
+        timestamps()
+    }
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                echo 'Source code downloaded from GitHub'
+            }
+        }
+
+        stage('Python Version') {
+            steps {
+                bat 'python --version'
+            }
+        }
+
+        stage('Install Dependencies') {
+            steps {
+                bat 'python -m pip install -r requirements.txt'
+            }
+        }
+
+        stage('Run Unit Tests') {
+            steps {
+                bat 'python -m unittest -v'
+            }
+        }
+
+        stage('Build Complete') {
+            steps {
+                echo 'Infrastructure Monitoring application build successful!'
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'CI/CD Pipeline SUCCESS'
+        }
+
+        failure {
+            echo 'CI/CD Pipeline FAILED'
+        }
+    }
+}
